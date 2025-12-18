@@ -24,7 +24,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "cf7cyvh9mtfy8f"
+        "uid": "${datasource}"
       },
       "fieldConfig": {
         "defaults": {
@@ -84,8 +84,8 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 8,
-        "w": 12,
+        "h": 11,
+        "w": 24,
         "x": 0,
         "y": 0
       },
@@ -112,7 +112,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "cf7cyvh9mtfy8f"
+            "uid": "${datasource}"
           },
           "editorMode": "code",
           "expr": "sum(rate(container_cpu_usage_seconds_total{pod=~\"$pod_name\"}[$__rate_interval])) by (pod) * 1000",
@@ -123,7 +123,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "cf7cyvh9mtfy8f"
+            "uid": "${datasource}"
           },
           "editorMode": "code",
           "expr": "sum(kube_pod_container_resource_requests{resource=\"cpu\", pod=~\"$pod_name\"}) by (pod) * 1000",
@@ -136,7 +136,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "cf7cyvh9mtfy8f"
+            "uid": "${datasource}"
           },
           "editorMode": "code",
           "expr": "sum(kube_pod_container_resource_limits{resource=\"cpu\", pod=~\"$pod_name\"}) by (pod) * 1000",
@@ -153,7 +153,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "cf7cyvh9mtfy8f"
+        "uid": "${datasource}"
       },
       "fieldConfig": {
         "defaults": {
@@ -213,10 +213,10 @@
         "overrides": []
       },
       "gridPos": {
-        "h": 8,
-        "w": 12,
-        "x": 12,
-        "y": 0
+        "h": 11,
+        "w": 24,
+        "x": 0,
+        "y": 11
       },
       "id": 2,
       "options": {
@@ -241,7 +241,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "cf7cyvh9mtfy8f"
+            "uid": "${datasource}"
           },
           "editorMode": "code",
           "expr": "sum(container_memory_usage_bytes{pod=\"$pod_name\"}) by (pod)",
@@ -252,7 +252,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "cf7cyvh9mtfy8f"
+            "uid": "${datasource}"
           },
           "editorMode": "code",
           "expr": "sum(kube_pod_container_resource_requests{pod=~\"$pod_name\"}) by (pod)",
@@ -265,7 +265,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "cf7cyvh9mtfy8f"
+            "uid": "${datasource}"
           },
           "editorMode": "code",
           "expr": "sum(kube_pod_container_resource_limits{pod=~\"$pod_name\"}) by (pod)",
@@ -287,8 +287,20 @@
     "list": [
       {
         "current": {
-          "text": "envoy-envoy-gateway-system-envoy-gateway-dc2b3bc0-57d98fd6psr4h",
-          "value": "envoy-envoy-gateway-system-envoy-gateway-dc2b3bc0-57d98fd6psr4h"
+          "text": "Prometheus",
+          "value": "PBFA97CFB590B2093"
+        },
+        "name": "datasource",
+        "options": [],
+        "query": "prometheus",
+        "refresh": 1,
+        "regex": "",
+        "type": "datasource"
+      },
+      {
+        "current": {
+          "text": "cilium-4g9g4",
+          "value": "cilium-4g9g4"
         },
         "definition": "label_values(kube_pod_container_info,pod)",
         "name": "pod_name",
@@ -312,5 +324,5 @@
   "timezone": "browser",
   "title": "Kubernetes Pod",
   "uid": "adrcsv8",
-  "version": 3
+  "version": 2
 }
