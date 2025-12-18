@@ -56,3 +56,6 @@ spec:
             type: PathPrefix
             value: /
 EOF
+
+DEPLOYMENT_NAME=$(kubectl get deploy | grep envoy-envoy-gateway-system | awk '{ print $1 }')
+kubectl patch deploy $DEPLOYMENT_NAME -n envoy-gateway-system --type='json' -p='[{"op":"remove","path":"/spec/template/spec/containers/0/resources"}]' || true

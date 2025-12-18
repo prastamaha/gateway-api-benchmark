@@ -25,3 +25,5 @@ spec:
             port:
               number: 80
 EOF
+
+kubectl -n ingress-nginx patch deploy ingress-nginx-controller --type='json' -p='[{"op":"remove","path":"/spec/template/spec/containers/0/resources"}]' || true
