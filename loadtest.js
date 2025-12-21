@@ -12,7 +12,7 @@ export let options = {
 };
 
 export default function () {
-  const res = http.get(process.env.ENDPOINT_URL);
+  const res = http.get(__ENV.ENDPOINT_URL);
   check(res, {
     'is status 200': (r) => r.status === 200,
   });

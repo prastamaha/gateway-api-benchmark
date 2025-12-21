@@ -115,7 +115,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "sum(rate(container_cpu_usage_seconds_total{pod=~\"$pod_name\"}[$__rate_interval])) by (pod) * 1000",
+          "expr": "sum(rate(container_cpu_usage_seconds_total{pod=~\"$pod_name\", image!=\"\"}[$__rate_interval])) by (pod) * 1000",
           "legendFormat": "utilization",
           "range": true,
           "refId": "A"
@@ -244,7 +244,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "sum(container_memory_usage_bytes{pod=\"$pod_name\"}) by (pod)",
+          "expr": "sum(container_memory_usage_bytes{pod=\"$pod_name\", image!=\"\"}) by (pod)",
           "legendFormat": "utilization",
           "range": true,
           "refId": "A"
@@ -299,8 +299,8 @@
       },
       {
         "current": {
-          "text": "cilium-4g9g4",
-          "value": "cilium-4g9g4"
+          "text": "envoy-envoy-gateway-system-envoy-gateway-dc2b3bc0-b6fdc789nhjtj",
+          "value": "envoy-envoy-gateway-system-envoy-gateway-dc2b3bc0-b6fdc789nhjtj"
         },
         "definition": "label_values(kube_pod_container_info,pod)",
         "name": "pod_name",
@@ -317,7 +317,7 @@
     ]
   },
   "time": {
-    "from": "now-15m",
+    "from": "now-30m",
     "to": "now"
   },
   "timepicker": {},
